@@ -10,6 +10,8 @@ from the browser via [ESP Web Tools](https://esphome.github.io/esp-web-tools/), 
 toolchain install needed. Lists the DustBoy firmware variants and walks through USB
 serial drivers if your OS needs one.
 
+![DustBoy Web Installer](images/00-dustboy-installer.jpg)
+
 ## Dashboards
 
 A companion project turned the boards' MQTT stream into 22 browser-based "wall"
