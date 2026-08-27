@@ -12,7 +12,8 @@ outside?**
 **Try them live:** https://laris-co.github.io/hermes-haos-addons/
 
 No login, no setup — every page connects on its own. See
-[Dashboard Gallery](Dashboard-Gallery) for screenshots and what each one does.
+[Dashboard Gallery](Dashboard-Gallery) (Thai) or
+[Dashboard Gallery (EN)](Dashboard-Gallery-EN) for screenshots and what each one does.
 
 ## Board identity
 
