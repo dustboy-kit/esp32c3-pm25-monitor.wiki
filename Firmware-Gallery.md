@@ -43,6 +43,24 @@ not read from it at runtime. If the lambda changes, these need a manual re-sync 
 silently disagree with the real firmware — the native `lab-sim` above is what actually
 proves correctness.
 
+## Live in-browser editor: ESPHome 128×32 Canvas Simulator
+
+**[dbk-oled-studio.pages.dev](https://dbk-oled-studio.pages.dev/tools/esphome-canvas-simulator)**
+goes a step further than the two ports above: paste (or edit) a real
+`display: lambda:` block, hit **Compile & render**, and it translates the actual ESPHome
+YAML lambda to JavaScript on the fly and draws it on a scalable 128×32 canvas — no
+ESPHome install, no compile toolchain, entirely in the browser. All 30 gallery designs
+are pre-loaded as clickable thumbnails; PM1/PM2.5/PM10, Wi-Fi and MQTT state are live
+inputs so you can see how a design responds to different readings without touching real
+sensors.
+
+![ESPHome 128×32 Canvas Simulator](images/03-dbk-oled-studio.jpg)
+
+Built in a separate session (Codex, not this repo's usual Claude-Code tooling) and
+deployed independently to Cloudflare Pages — noted here for transparency. It's read-only
+against this repo (nothing here writes back to `sim/gallery.yaml`), carries no
+credentials, and is safe to link.
+
 ## Flashing real hardware
 
 For actually putting firmware on a board (not previewing it), see the
