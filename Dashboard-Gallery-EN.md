@@ -1,7 +1,7 @@
 # Dashboard Gallery (EN)
 
-Haven't flashed a board yet? Start with the **[DustBoy Web Installer](https://wplus-ota.pages.dev/)**
-— flashes straight from the browser, no toolchain to install.
+Haven't flashed a board yet? Start with the [Firmware Gallery](Firmware-Gallery) —
+flashes straight from the browser, no toolchain to install.
 
 22 browser-based wall displays over the same MQTT feed, built as a survey of design
 languages rather than one settled design. All screenshots below show **`?demo=moderate`**

@@ -5,12 +5,9 @@ Firmware for the Dustboy Kit ESP32-C3 PM2.5 monitor — the boards this wiki cal
 
 ## Flash the firmware
 
-**[DustBoy Web Installer](https://wplus-ota.pages.dev/)** — flash this firmware straight
-from the browser via [ESP Web Tools](https://esphome.github.io/esp-web-tools/), no
-toolchain install needed. Lists the DustBoy firmware variants and walks through USB
-serial drivers if your OS needs one.
-
-![DustBoy Web Installer](images/00-dustboy-installer.jpg)
+Flash straight from the browser, no toolchain install needed — see the
+[Firmware Gallery](Firmware-Gallery) for the installer link, screenshot, and the full
+list of variants.
 
 ## Dashboards
 
