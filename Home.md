@@ -3,11 +3,12 @@
 Firmware for the Dustboy Kit ESP32-C3 PM2.5 monitor — the boards this wiki calls
 `DBK-001`, `DBK-002`, `DBK-010`, publishing readings over MQTT (`dbk/<board>/pm2_5`).
 
-## Flash the firmware
+## Firmware gallery & flashing
 
-Flash straight from the browser, no toolchain install needed — see the
-[Firmware Gallery](Firmware-Gallery) for the installer link, screenshot, and the full
-list of variants.
+One firmware, 30 screen designs, proven in ESPHome's real native simulator (not a JS
+mock) before anything touches hardware — see the
+[Firmware Gallery](Firmware-Gallery). That page also links the browser-based
+[DustBoy Web Installer](https://wplus-ota.pages.dev/) for actually flashing a board.
 
 ## Dashboards
 

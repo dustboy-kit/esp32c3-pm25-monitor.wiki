@@ -1,28 +1,54 @@
-# Firmware Gallery
+# Firmware Gallery — the 30-screen 128×32 OLED simulator
 
-**[DustBoy Web Installer](https://wplus-ota.pages.dev/)** — flash DustBoy firmware straight
-from the browser via [ESP Web Tools](https://esphome.github.io/esp-web-tools/): pick a
-variant, plug in the board over USB, click install. No toolchain, no `esphome` CLI, no
-account.
+This repo's `dbk.yaml`/`factory.yaml` share one `display:` lambda across every board.
+`sim/gallery.yaml` is a single firmware that cycles through **30 distinct screen
+designs** on a 128×32 SSD1306 OLED (i2c, addr `0x3C`) — one compile proves every
+lambda, one flash puts the whole gallery on real glass.
 
-![DustBoy Web Installer](images/00-dustboy-installer.jpg)
+## The point: no reimplementation, no drift
 
-## What's on it
+A hand-drawn JS mock of an OLED display looks right until the real lambda changes and
+nobody remembers to update the mock — then it's silently wrong. This gallery avoids that
+by construction: `tools/lab-sim.py` lifts a device's `display:` lambda **out of the real
+config, unchanged**, and drops it into an ESPHome `platform: host` + SDL build. The exact
+same C++ characters compile into both the simulator binary and the firmware `.bin` — if
+the simulator renders wrong, the firmware is wrong the same way, because there is only
+one source of truth to get wrong.
 
-- **41 firmware variants** (`Wplus000`–`Wplus035`, `Wplus100`–`Wplus104`) — each one a
-  distinct hardware/firmware build, listed by name with its build hash so you can confirm
-  you're flashing the exact bits you expect.
-- **Desktop Chrome or Edge only** — ESP Web Tools needs Web Serial, which those two ship
-  and Android/iOS/Firefox/Safari currently don't.
-- **USB driver links** built in (CH340/CH341, the common ESP32 USB-serial chips), for
-  Windows and Mac, in case the board doesn't show up as a serial port at all.
+```bash
+just lab-sim dbk         # compiles + runs the real lambda in ESPHome's native SDL window
+just lab-sim-build dbk   # build-only check (verifies an actual rebuild happened, not a stale binary)
+```
 
-## Where this lives
+What the `host` platform can't do (measured against ESPHome 2026.8.1, so the sim config
+stubs these out rather than pretending they work): `wifi` validates but fails to compile
+(`wifi_component.cpp` needs `lwip/dns.h`, unavailable off-target); `mqtt` is rejected at
+validation, `host` isn't in its platform list; `uart` compiles but rejects `rx_pin`/
+`tx_pin` — it wants a real serial `port:` instead.
 
-The installer itself is a separate small project
-(`esphome-fw/cfworkers/fw-web-installer`, deployed to Cloudflare Pages as
-`wplus-ota.pages.dev`) — not part of this firmware repo directly, but it's what actually
-puts `esp32c3-pm25-monitor`'s builds onto real hardware, so it's documented here.
+## Safe to look at, safe to share
+
+`sim/gallery.yaml` carries **zero credentials by design** — no `wifi:`, no `api:`, no
+`ota:` block, nothing copied from the real per-board configs except hardware pin blocks.
+Every one of the 30 lambdas is audited for the no-sensor case too: a bare
+ESP32-C3 + OLED with no PMS7003 attached renders all 30 screens with zeros, not the
+hollow boxes a `NaN` would otherwise draw.
+
+## Browser previews (companions, not the source of truth)
+
+Two JS ports exist for glancing at all 30 designs without running the native simulator —
+`tools/screen-gallery.html` and the HA add-on's `preview.html`. Both are **hand-ports**:
+real baked glyph bitmaps, but the drawing logic is manually kept in sync with the lambda,
+not read from it at runtime. If the lambda changes, these need a manual re-sync or they
+silently disagree with the real firmware — the native `lab-sim` above is what actually
+proves correctness.
+
+## Flashing real hardware
+
+For actually putting firmware on a board (not previewing it), see the
+**[DustBoy Web Installer](https://wplus-ota.pages.dev/)** — a separate project
+(`esphome-fw/cfworkers/fw-web-installer`) that flashes real DustBoy hardware builds
+straight from the browser via ESP Web Tools, no toolchain needed.
 
 See also: [Dashboard Gallery](Dashboard-Gallery) (Thai) /
 [Dashboard Gallery (EN)](Dashboard-Gallery-EN) for what the data looks like once a board
